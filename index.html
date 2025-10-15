@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Slide-up animations */
+        @keyframes slide-up {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-up-delay {
+            animation: slide-up 0.8s forwards;
+            animation-delay: 0.2s;
+        }
+
+        .animate-slide-up-delay-200 {
+            animation: slide-up 0.8s forwards;
+            animation-delay: 0.4s;
+        }
+
+        .animate-slide-up-delay-400 {
+            animation: slide-up 0.8s forwards;
+            animation-delay: 0.6s;
+        }
+
+        .animate-slide-up-delay-600 {
+            animation: slide-up 0.8s forwards;
+            animation-delay: 0.8s;
+        }
+
+        .animate-slide-up-delay-800 {
+            animation: slide-up 0.8s forwards;
+            animation-delay: 1s;
+        }
+
+       
+        .skill-circle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .outer {
+            height: 160px;
+            width: 160px;
+            border-radius: 50%;
+            padding: 10px;
+            background: conic-gradient(var(--color, #4f46e5) 0%, #ddd 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotateCircle 2s ease-out forwards;
+        }
+
+        .inner {
+            height: 130px;
+            width: 130px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dark .inner {
+            background-color: #1f2937;
+            /* dark mode inner background */
+        }
+
+        .number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4f46e5;
+        }
+
+        @keyframes rotateCircle {
+            from {
+                transform: rotate(-90deg);
+            }
+
+            to {
+                transform: rotate(0deg);
+            }
+        }
+
+        .hover\:scale-110:hover {
+            transform: scale(1.10);
+        }
+    </style>
+
+</head>
+
+<body class="bg-black">
+
+    <nav class="backdrop-blur-md fixed top-0 left-0 w-full shadow-md z-50">
+
+        <div class="max-w-7xl mx-auto px-6 sm:px-10  flex items-center justify-between">
+
+            <!-- Logo Section -->
+            <div class="flex items-center gap-3">
+                <img src="logo-2.png" alt="Aivegen Logo" class="w-20 h-20 object-contain drop-shadow-md" />
+            </div>
+
+
+            <!-- Desktop Links -->
+            <ul class="hidden md:flex space-x-8 text-lg font-medium text-white">
+                <li><a href="#about" class="hover:text-blue-400 transition">About</a></li>
+                <li><a href="#work" class="hover:text-blue-400 transition">Work</a></li>
+                <li><a href="#contact" class="hover:text-blue-400 transition">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="md:hidden text-3xl text-blue-500 focus:outline-none">
+                &#9776;
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="md:hidden hidden flex flex-col px-6 pb-4 space-y-2 text-lg font-medium text-white">
+            <a href="#about" class="hover:text-blue-400 transition">About</a>
+            <a href="#work" class="hover:text-blue-400 transition">Work</a>
+            <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="md:hidden hidden flex flex-col px-6 pb-4 space-y-2 text-lg font-medium text-white">
+            <a href="#about" class="nav-link border-b border-gray-200 pb-2">About</a>
+            <a href="#work" class="nav-link border-b border-gray-200 pb-2">Work</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pb-10 bg-black overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center justify-between gap-10 py-20">
+
+            <!-- Left Content -->
+            <div class="text-center md:text-left flex-1 space-y-4">
+                <h2 class="text-xl md:text-2xl lg:text-3xl mb-2 opacity-0 animate-slide-up-delay text-white">👋 HELLO, I
+                    AM</h2>
+                <h2
+                    class="lg:text-9xl md:text-7xl text-5xl font-extrabold text-transparent bg-gradient-to-r from-blue-700 to-purple-800 bg-clip-text">
+                    AIVEGEN
+                </h2>
+
+                <!-- Animated Name -->
+                <h1 id="animated-name"
+                    class="text-5xl md:text-7xl lg:text-8xl font-extrabold bg-gradient-to-r from-blue-600 to-purple-700 text-transparent bg-clip-text">
+                </h1>
+
+                <h3
+                    class="text-white text-2xl md:text-3xl lg:text-4xl font-semibold mt-4 opacity-0 animate-slide-up-delay-400">
+                    Front‑end Developer
+                </h3>
+            </div>
+
+            <!-- Right Image -->
+            <div class="flex-1 flex justify-center">
+                <div class="relative group">
+                    <img src="pro-r.png" alt="Profile"
+                        class="w-80 md:w-96 lg:w-[30rem] h-auto rounded-xl shadow-2xl transition-transform duration-500 transform group-hover:rotate-3 group-hover:scale-110">
+                    <!-- 
+                    <span
+                        class="absolute -top-5 -left-5 w-10 h-10 bg-blue-500 rounded-full opacity-60 animate-bounce-slow"></span>
+                    <span
+                        class="absolute -bottom-5 -right-10 w-16 h-16 bg-purple-600 rounded-full opacity-40 animate-bounce-slower"></span> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="bg-gray-950 text-white py-24 px-6 sm:px-10 lg:px-20">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+
+            <div class="relative flex justify-center lg:justify-start">
+                <!-- Background Box Behind Image -->
+                <div
+                    class="absolute top-8 left-8 w-80 h-80 sm:w-[28rem] lg:block md:block hidden sm:h-[28rem] bg-gray-900 rounded-xl shadow-xl z-0">
+                </div>
+
+                <!-- Foreground Image -->
+                <div
+                    class="relative w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-xl overflow-hidden shadow-2xl ring-4 lg:block md:block hidden ring-blue-500/30 z-10">
+                    <img src="sec-pic.jpg" alt="Profile Photo" class="w-full h-full object-cover object-center" />
+                </div>
+            </div>
+
+            <!-- Text Content -->
+            <div class="px-2 sm:px-0">
+                <h2 class="text-blue-500 text-3xl sm:text-4xl font-semibold uppercase tracking-widest mb-4">Get to Know
+                    Me</h2>
+                <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold font-sans leading-tight mb-6">
+                    I'm a Front-End Developer crafting seamless, modern web experiences.
+                </h3>
+                <p class="text-gray-400 text-lg sm:text-xl leading-relaxed mb-6">
+                    With a strong command of HTML, CSS, JavaScript, and UI frameworks like Tailwind CSS and Bootstrap, I
+                    specialize in turning creative ideas into fully functional, responsive, and accessible interfaces.
+                </p>
+                <p class="text-gray-400 text-lg sm:text-xl leading-relaxed mb-6">
+                    My approach is rooted in clean code, attention to design detail, and a passion for building products
+                    that people love to use. I believe every pixel matters, and every user interaction should feel
+                    intuitive.
+                </p>
+                <p class="text-gray-400 text-lg sm:text-xl leading-relaxed">
+                    Whether collaborating in a team or building solo, I bring energy, curiosity, and a focus on user
+                    experience to every project. Let's build something exceptional together.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section Title -->
+    <h1 class="text-center mb-16 font-mono font-bold text-white text-2xl sm:text-3xl lg:text-4xl pt-10">
+        Recent Work
+    </h1>
+
+    <!-- Work Grid Section -->
+    <div id="work" class="py-10 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-10">
+
+            <!-- Project Card -->
+            <div
+                class="bg-gray-800 rounded-xl overflow-hidden shadow-lg group transform transition duration-300 hover:scale-[1.02] hover:shadow-2xl">
+                <div class="overflow-hidden">
+                    <img src="ss-figma.png" alt="Figma UI Design"
+                        class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl text-white font-semibold mb-2 group-hover:text-blue-400 transition duration-300">
+                        UI Design in Figma
+                    </h3>
+                    <p class="text-gray-400 text-sm">
+                        A modern UI concept designed in Figma showcasing layout, typography, and usability.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project Card -->
+            <div
+                class="bg-gray-800 rounded-xl overflow-hidden shadow-lg group transform transition duration-300 hover:scale-[1.02] hover:shadow-2xl">
+                <div class="overflow-hidden">
+                    <img src="project-ss.png" alt="Web Project"
+                        class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl text-white font-semibold mb-2 group-hover:text-blue-400 transition duration-300">
+                        Web Portfolio Project
+                    </h3>
+                    <p class="text-gray-400 text-sm">
+                        A responsive personal portfolio site built using HTML, Tailwind CSS, and vanilla JavaScript.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project Card -->
+            <div
+                class="bg-gray-800 rounded-xl overflow-hidden shadow-lg group transform transition duration-300 hover:scale-[1.02] hover:shadow-2xl">
+                <div class="overflow-hidden">
+                    <img src="wildlife.png" alt="Wildlife Webpage"
+                        class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl text-white font-semibold mb-2 group-hover:text-blue-400 transition duration-300">
+                        Wildlife Hub
+                    </h3>
+                    <p class="text-gray-400 text-sm">
+                        An informative webpage highlighting endangered species and promoting conservation efforts.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project Card -->
+            <div
+                class="bg-gray-800 rounded-xl overflow-hidden shadow-lg group transform transition duration-300 hover:scale-[1.02] hover:shadow-2xl">
+                <div class="overflow-hidden">
+                    <img src="ss-guesstheword.png" alt="Guess The Word Game"
+                        class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl text-white font-semibold mb-2 group-hover:text-blue-400 transition duration-300">
+                        Guess The Word Game
+                    </h3>
+                    <p class="text-gray-400 text-sm">
+                        A fun word guessing game made with JavaScript, focusing on logic and interactive UI feedback.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <section id="skills" class="max-w-7xl mx-auto px-6 py-20 text-black dark:text-white">
+        <h2 class="text-4xl font-bold text-center mb-16">Skills</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 place-items-center">
+
+            <!-- Skill Circle -->
+            <div class="skill-circle">
+                <div class="outer">
+                    <div class="inner">
+                        <div class="number" data-target="85">0%</div>
+                    </div>
+                </div>
+                <h3 class="mt-6 text-lg font-semibold">JavaScript</h3>
+            </div>
+
+            <div class="skill-circle">
+                <div class="outer">
+                    <div class="inner">
+                        <div class="number" data-target="90">0%</div>
+                    </div>
+                </div>
+                <h3 class="mt-6 text-lg font-semibold">HTML</h3>
+            </div>
+
+            <div class="skill-circle">
+                <div class="outer">
+                    <div class="inner">
+                        <div class="number" data-target="85">0%</div>
+                    </div>
+                </div>
+                <h3 class="mt-6 text-lg font-semibold">CSS</h3>
+            </div>
+
+            <div class="skill-circle">
+                <div class="outer">
+                    <div class="inner">
+                        <div class="number" data-target="90">0%</div>
+                    </div>
+                </div>
+                <h3 class="mt-6 text-lg font-semibold">Bootstrap</h3>
+            </div>
+
+            <div class="skill-circle">
+                <div class="outer">
+                    <div class="inner">
+                        <div class="number" data-target="93">0%</div>
+                    </div>
+                </div>
+                <h3 class="mt-6 text-lg font-semibold">Tailwind CSS</h3>
+            </div>
+
+            <div class="skill-circle">
+                <div class="outer">
+                    <div class="inner">
+                        <div class="number" data-target="80">0%</div>
+                    </div>
+                </div>
+                <h3 class="mt-6 text-lg font-semibold">Figma</h3>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section id="contact" class="relative px-6 py-24 mt-40 max-w-7xl mx-auto overflow-hidden">
+        <!-- Decorative floating backgrounds -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-purple-500/30 rounded-full blur-3xl z-0"></div>
+        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl z-0"></div>
+
+        <!-- Section Heading -->
+        <div class="relative z-10 text-center mb-16">
+            <h2 class="text-4xl font-extrabold text-gray-900 dark:text-white">
+                Let’s <span class="text-blue-600">Connect</span>
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 max-w-xl mx-auto mt-4">
+                I’d love to hear from you! Whether you have a project idea, want to collaborate, or just say hi—drop a
+                message below or connect via socials.
+            </p>
+        </div>
+
+        <!-- Contact Grid -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+
+            <!-- Contact Info Card -->
+            <div
+                class="bg-white dark:bg-gray-900 border dark:border-gray-700 p-8 rounded-3xl shadow-xl transition hover:shadow-2xl">
+                <h3 class="text-2xl font-semibold text-blue-600 mb-6">Reach Out</h3>
+                <ul class="space-y-6 text-gray-700 dark:text-gray-300 text-base">
+                    <li class="flex items-start gap-4">
+                        <i class="fa-solid fa-envelope text-blue-500 mt-1"></i>
+                        <span>aivegenaparilla@gmail.com</span>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <i class="fa-solid fa-phone text-blue-500 mt-1"></i>
+                        <span>+63 967 908 3927</span>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <i class="fa-solid fa-location-dot text-blue-500 mt-1"></i>
+                        <span>Prk.11 Talaingod, Mabantao, Kapalong, Davao del Norte, PH</span>
+                    </li>
+                </ul>
+
+                <!-- Social Icons -->
+                <div class="flex gap-4 mt-8">
+                    <a href="https://www.facebook.com/Parillaaivegen.ariola" target="_blank"
+                        class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-500/10 text-blue-600 hover:bg-blue-600 hover:text-white transition">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 flex items-center justify-center rounded-full bg-pink-100 dark:bg-pink-500/10 text-pink-600 hover:bg-pink-600 hover:text-white transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 flex items-center justify-center rounded-full bg-sky-100 dark:bg-sky-500/10 text-sky-500 hover:bg-sky-500 hover:text-white transition">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+
+            <form action="https://formspree.io/f/mqakjdbr" method="POST"
+                class="bg-gradient-to-tr from-white via-slate-100 to-white dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 border dark:border-gray-700 border-gray-200 p-10 rounded-3xl shadow-xl space-y-6 transition-all hover:shadow-2xl duration-500">
+
+                <!-- Name Field -->
+                <div class="relative">
+                    <label for="name" class="block text-sm font-semibold text-gray-700 dark:text-white mb-2">Your
+                        Name</label>
+                    <input type="text" id="name" name="name" required
+                        class="w-full px-5 py-3 text-sm rounded-xl border border-gray-300 dark:border-gray-700 bg-white/90 dark:bg-gray-800/80 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300 shadow-sm" />
+                </div>
+
+                <!-- Email Field -->
+                <div class="relative">
+                    <label for="email" class="block text-sm font-semibold text-gray-700 dark:text-white mb-2">Your
+                        Email</label>
+                    <input type="email" id="email" name="email" required
+                        class="w-full px-5 py-3 text-sm rounded-xl border border-gray-300 dark:border-gray-700 bg-white/90 dark:bg-gray-800/80 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300 shadow-sm" />
+                </div>
+
+                <!-- Message Field -->
+                <div class="relative">
+                    <label for="message"
+                        class="block text-sm font-semibold text-gray-700 dark:text-white mb-2">Message</label>
+                    <textarea id="message" name="message" rows="5" required
+                        class="w-full px-5 py-3 text-sm rounded-xl border border-gray-300 dark:border-gray-700 bg-white/90 dark:bg-gray-800/80 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300 shadow-sm resize-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit"
+                    class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-purple-700 text-white font-semibold text-sm shadow-md hover:scale-[1.03] hover:shadow-lg transition-all duration-300 ease-in-out">
+                    Send Message
+                </button>
+            </form>
+
+        </div>
+    </section>
+
+
+    <footer class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-300 py-16 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between space-y-8 md:space-y-0">
+
+            <!-- Logo -->
+            <div class="flex-shrink-0">
+                <img src="logo-2.png" alt="Logo" class="w-20 h-20" />
+            </div>
+
+            <!-- Navigation Links -->
+            <nav aria-label="Footer Navigation" class="flex flex-wrap justify-center gap-8 text-sm font-semibold">
+                <a href="#about" class="hover:text-blue-500 transition-colors duration-300">About</a>
+                <a href="#work" class="hover:text-blue-500 transition-colors duration-300">Work</a>
+                <a href="#contact" class="hover:text-blue-500 transition-colors duration-300">Contact</a>
+            </nav>
+
+            <!-- Social Icons -->
+            <div class="flex space-x-6 text-gray-600 dark:text-gray-400">
+                <a href="#" aria-label="Facebook" class="hover:text-blue-600 transition-colors duration-300 text-xl">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="Twitter" class="hover:text-blue-400 transition-colors duration-300 text-xl">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" aria-label="GitHub"
+                    class="hover:text-gray-800 dark:hover:text-white transition-colors duration-300 text-xl">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" aria-label="Instagram" class="hover:text-pink-500 transition-colors duration-300 text-xl">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Divider -->
+        <hr class="border-gray-300 dark:border-gray-700 my-8 max-w-6xl mx-auto" />
+
+        <!-- Copyright -->
+        <div class="max-w-6xl mx-auto text-center text-xs text-gray-500 dark:text-gray-400 select-none">
+            &copy; 2025 Aivegen. All rights reserved.
+        </div>
+    </footer>
+
+
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('mobile-menu');
+
+        toggle.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+        const counters = document.querySelectorAll('.number');
+
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText.replace('%', '');
+
+                const speed = 2;
+                const increment = Math.ceil(target / 40);
+
+                if (count < target) {
+                    counter.innerText = `${count + increment}%`;
+                    setTimeout(updateCount, speed);
+                } else {
+                    counter.innerText = `${target}%`;
+                }
+
+                // Update the circular progress
+                counter.closest('.outer').style.setProperty('--color', getColorByValue(target));
+                counter.closest('.outer').style.background = `conic-gradient(${getColorByValue(target)} ${target * 3.6}deg, #ddd ${target * 3.6}deg)`;
+            };
+
+            updateCount();
+        });
+
+        // Optional: Color based on percentage
+        function getColorByValue(value) {
+            if (value >= 90) return '#06b6d4'; // cyan
+            if (value >= 85) return '#3b82f6'; // blue
+            if (value >= 80) return '#f59e0b'; // amber
+            return '#4f46e5'; // default indigo
+        }
+
+    </script>
+
+</body>
+
+</html>
